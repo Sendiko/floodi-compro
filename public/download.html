@@ -5,30 +5,39 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#f3f8f8" />
-  <meta name="description" content="Download the Floodi mobile app from GitHub releases or directly as an Android APK." />
-  <title>Download Floodi | Floodi</title>
+  <meta name="description"
+    content="Download the Floodi Android app directly as an APK or browse published builds on GitHub." />
+  <title>Download Floodi for Android — Floodi</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0"
+    rel="stylesheet" />
   <style>
     :root {
       color-scheme: light;
       --ink: #14323c;
-      --muted: #536b70;
-      --line: #d7e3e2;
+      --muted: #4f666b;
+      --line: #d2dfe0;
       --paper: #f3f8f8;
-      --white: #ffffff;
+      --surface: #ffffff;
       --teal: #087b72;
-      --teal-dark: #075a55;
-      --lime: #d7f277;
-      --coral: #f27a5e;
+      --teal-dark: #065c55;
+      --safe: #0e8345;
+      --caution: #c2570a;
+      --danger: #c62834;
       --display: "Space Grotesk", sans-serif;
-      --body: "Inter", sans-serif;
+      --body: "Plus Jakarta Sans", sans-serif;
+      --mono: "JetBrains Mono", monospace;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       min-width: 320px;
@@ -36,298 +45,595 @@
       margin: 0;
       color: var(--ink);
       background-color: var(--paper);
-      background-image: linear-gradient(rgba(20, 50, 60, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(20, 50, 60, .035) 1px, transparent 1px);
-      background-size: 34px 34px;
+      background-image:
+        linear-gradient(rgba(20, 50, 60, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(20, 50, 60, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
       font-family: var(--body);
       -webkit-font-smoothing: antialiased;
     }
 
-    a { color: inherit; }
+    a {
+      color: inherit;
+    }
+
+    .material-symbols-outlined {
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+    }
 
     .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid var(--line);
+      background: rgba(243, 248, 248, 0.96);
+    }
+
+    .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 82px;
-      padding: 16px clamp(20px, 6vw, 88px);
-      border-bottom: 1px solid rgba(20, 50, 60, .1);
-      background: rgba(255, 255, 255, .8);
+      gap: 24px;
+      max-width: 1152px;
+      height: 80px;
+      margin: 0 auto;
+      padding: 0 24px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       text-decoration: none;
     }
 
-    .brand img { width: 42px; height: 42px; object-fit: contain; }
-    .brand-name { font: 700 20px/1 var(--display); }
-    .brand-by { margin-top: 5px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font: 700 18px/1.2 var(--display);
+      color: var(--ink);
+    }
+
+    .brand-by {
+      font-size: 12px;
+      line-height: 1.2;
+      color: var(--muted);
+    }
 
     .back-link {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       text-decoration: none;
     }
 
-    .back-link:hover { color: var(--teal); }
-    .material-symbols-outlined { font-size: 19px; line-height: 1; }
-
-    main {
-      width: min(100% - 40px, 1050px);
-      margin: 0 auto;
-      padding: clamp(58px, 9vw, 108px) 0 82px;
+    .back-link:hover {
+      color: var(--teal);
     }
 
-    .intro {
+    main {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+
+    .layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 176px;
-      align-items: end;
-      gap: 32px;
-      margin-bottom: 46px;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 48px;
+      align-items: start;
     }
 
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      margin-bottom: 18px;
-      color: var(--teal-dark);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .13em;
-      text-transform: uppercase;
+      margin: 0 0 12px;
+      font: 500 12px/1.4 var(--mono);
+      color: var(--teal);
     }
 
-    .eyebrow::before { width: 22px; height: 3px; background: var(--coral); content: ""; }
-
     h1 {
-      max-width: 720px;
       margin: 0;
-      font: 700 clamp(40px, 6vw, 66px)/1.02 var(--display);
+      max-width: 560px;
+      font: 700 clamp(36px, 5vw, 48px)/1.1 var(--display);
+      letter-spacing: -0.02em;
     }
 
     .intro-copy {
-      max-width: 570px;
+      max-width: 540px;
       margin: 20px 0 0;
       color: var(--muted);
       font-size: 16px;
-      line-height: 1.7;
+      line-height: 1.65;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .primary-button {
+      display: inline-flex;
+      height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 24px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--teal);
+      color: var(--surface);
+      font: 600 14px/1 var(--body);
+      text-decoration: none;
+      transition: background-color 0.16s ease;
+    }
+
+    .primary-button:hover {
+      background: var(--teal-dark);
+    }
+
+    .primary-button[aria-disabled="true"] {
+      background: #9bb1b1;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .secondary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .secondary-link:hover {
+      color: var(--teal);
+    }
+
+    .download-status {
+      min-height: 20px;
+      margin: 16px 0 0;
+      color: var(--muted);
+      font: 500 12px/1.5 var(--mono);
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+    }
+
+    .detail-card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .detail-label {
+      font: 500 12px/1.4 var(--mono);
+      color: var(--teal);
+    }
+
+    .detail-card h2 {
+      margin: 8px 0;
+      font: 600 18px/1.3 var(--display);
+    }
+
+    .detail-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* Visual centerpiece: Live release manifest + Android station screen preview */
+    .release-panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      padding: 24px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .app-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     .app-mark {
       display: grid;
-      width: 152px;
-      aspect-ratio: 1;
+      width: 48px;
+      height: 48px;
       place-items: center;
-      justify-self: end;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, .75);
-      border-radius: 34px;
-      background: var(--white);
-      box-shadow: 0 18px 48px rgba(20, 50, 60, .12);
-      transform: rotate(4deg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--paper);
+      flex: none;
     }
 
-    .app-mark img { width: 100%; height: 100%; object-fit: cover; }
-
-    .download-options {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+    .app-mark img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
     }
 
-    .option {
+    .panel-title {
+      font: 600 16px/1.25 var(--display);
+    }
+
+    .panel-sub {
+      margin-top: 4px;
+      font: 500 12px/1.2 var(--mono);
+      color: var(--muted);
+    }
+
+    .version-tag {
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      font: 600 12px/1.2 var(--mono);
+      color: var(--ink);
+    }
+
+    .meta-list {
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
       display: flex;
-      min-height: 260px;
       flex-direction: column;
-      align-items: flex-start;
-      padding: 27px;
+      gap: 12px;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 14px;
+    }
+
+    .meta-key {
+      color: var(--muted);
+    }
+
+    .meta-val {
+      font: 500 13px/1.4 var(--mono);
+      color: var(--ink);
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .app-preview {
+      margin-top: 24px;
+      padding: 16px;
       border: 1px solid var(--line);
       border-radius: 8px;
-      background: var(--white);
+      background: var(--paper);
     }
 
-    .option.direct { border-top: 4px solid var(--teal); padding-top: 24px; }
-
-    .option-icon {
-      display: grid;
-      width: 42px;
-      height: 42px;
-      place-items: center;
-      border-radius: 12px;
-      background: #e6f3ef;
-      color: var(--teal-dark);
-    }
-
-    .option.github .option-icon { background: #edf0f2; color: #26343b; }
-
-    .option h2 { margin: 20px 0 8px; font: 600 21px/1.2 var(--display); }
-    .option p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
-
-    .option-bottom {
+    .preview-head {
       display: flex;
-      width: 100%;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-top: auto;
-      padding-top: 25px;
-    }
-
-    .platform { color: var(--muted); font-size: 11px; font-weight: 600; }
-
-    .button {
-      display: inline-flex;
-      min-height: 44px;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 0 16px;
-      border: 0;
-      border-radius: 5px;
-      background: var(--teal);
-      color: var(--white);
-      font: 600 13px/1 var(--body);
-      text-decoration: none;
-      transition: background-color .18s ease, transform .18s ease;
-    }
-
-    .button:hover { background: var(--teal-dark); transform: translateY(-1px); }
-    .github .button { background: #1b3038; }
-    .github .button:hover { background: #304850; }
-    .button[aria-disabled="true"] { background: #a8b7b7; cursor: not-allowed; pointer-events: none; }
-
-    .download-status {
-      min-height: 18px;
-      margin: 12px 0 0;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.5;
-    }
-
-    .release-note {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      margin-top: 22px;
-      padding: 15px 17px;
-      border-left: 3px solid var(--lime);
-      background: rgba(255, 255, 255, .58);
-      color: var(--muted);
+      gap: 8px;
       font-size: 12px;
+      color: var(--muted);
+    }
+
+    .preview-status {
+      font: 600 12px/1 var(--mono);
+      color: var(--safe);
+    }
+
+    .preview-reading {
+      margin-top: 12px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .preview-number {
+      font: 600 36px/1 var(--mono);
+      color: var(--ink);
+    }
+
+    .preview-unit {
+      font: 500 14px/1 var(--mono);
+      color: var(--muted);
+    }
+
+    .threshold-bar {
+      display: grid;
+      grid-template-columns: 32% 40% 28%;
+      gap: 4px;
+      margin-top: 16px;
+    }
+
+    .threshold-seg {
+      height: 8px;
+      border-radius: 4px;
+    }
+
+    .seg-safe {
+      background: var(--safe);
+    }
+
+    .seg-caution {
+      background: var(--caution);
+    }
+
+    .seg-danger {
+      background: var(--danger);
+    }
+
+    .threshold-legend {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      font: 500 11px/1.2 var(--mono);
+      color: var(--muted);
+    }
+
+    .install-note {
+      margin-top: 20px;
+      padding: 16px;
+      border-left: 4px solid var(--teal);
+      border-radius: 0 4px 4px 0;
+      background: var(--paper);
+      color: var(--muted);
+      font-size: 13px;
       line-height: 1.6;
     }
 
-    .release-note .material-symbols-outlined { flex: none; color: var(--teal-dark); }
-
     footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      margin-top: 48px;
-      padding-top: 20px;
       border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 11px;
+      background: var(--surface);
     }
 
-    footer a { color: var(--teal-dark); font-weight: 600; text-decoration: none; }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-inner a {
+      color: var(--teal);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer-inner a:hover {
+      color: var(--teal-dark);
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+      }
+    }
 
     @media (max-width: 640px) {
-      .topbar { min-height: 70px; padding-inline: 18px; }
-      .brand img { width: 36px; height: 36px; }
-      main { width: min(100% - 36px, 480px); padding-top: 55px; }
-      .intro { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-bottom: 32px; }
-      .app-mark { width: 82px; border-radius: 20px; justify-self: start; grid-row: 1; }
-      .download-options { grid-template-columns: minmax(0, 1fr); }
-      .option { min-height: 245px; padding: 23px; }
-      .option.direct { padding-top: 20px; }
-      footer { flex-direction: column; }
+      main {
+        padding: 40px 16px 64px;
+      }
+
+      .topbar-inner {
+        height: 64px;
+        padding: 0 16px;
+      }
+
+      .details-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .footer-inner {
+        padding: 24px 16px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 
 <body>
   <header class="topbar">
-    <a class="brand" href="index.html" aria-label="Floodi home">
-      <img src="floodi_logo.png" alt="" />
-      <span>
-        <span class="brand-name">Floodi</span>
-        <span class="brand-by">by SAS Innovation</span>
-      </span>
-    </a>
-    <a class="back-link" href="index.html"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>Back to Floodi</a>
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="Floodi home">
+        <img src="floodi_logo.png" alt="Floodi logo" />
+        <span class="brand-text">
+          <span class="brand-name">Floodi</span>
+          <span class="brand-by">by SAS Innovation</span>
+        </span>
+      </a>
+      <a class="back-link" href="index.html">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        <span>Back to overview</span>
+      </a>
+    </div>
   </header>
 
   <main>
-    <section class="intro" aria-labelledby="page-title">
+    <div class="layout">
+      <!-- Left column: Clear headline + single primary CTA + concrete install details -->
       <div>
-        <div class="eyebrow">Floodi Mobile</div>
-        <h1 id="page-title">Stay ahead of rising water.</h1>
-        <p class="intro-copy">Choose how you’d like to get the Floodi app. Browse every release on GitHub, or download the latest Android package directly.</p>
-      </div>
-      <div class="app-mark" aria-hidden="true"><img src="floodi_logo.png" alt="" /></div>
-    </section>
+        <p class="eyebrow">Android APK · Direct from GitHub Releases</p>
+        <h1 id="page-title">Download Floodi for Android</h1>
+        <p class="intro-copy">
+          Check live water-level readings in centimeters, receive Caution and Danger alerts, and monitor drainage pump
+          status from your Android phone.
+        </p>
 
-    <section class="download-options" aria-label="Download options">
-      <article class="option github">
-        <div class="option-icon"><span class="material-symbols-outlined" aria-hidden="true">code</span></div>
-        <h2>GitHub releases</h2>
-        <p>Browse release notes and choose an available build from the project’s GitHub releases.</p>
-        <div class="option-bottom">
-          <span class="platform">All published builds</span>
-          <a class="button" href="https://github.com/Sendiko-Software-Studio/floodi-android/releases/" target="_blank" rel="noopener noreferrer">
-            View releases <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
-          </a>
-        </div>
-      </article>
-
-      <article class="option direct">
-        <div class="option-icon"><span class="material-symbols-outlined" aria-hidden="true">download</span></div>
-        <h2>Direct APK download</h2>
-        <p>Get the newest Android installer without opening the release page.</p>
-        <div class="option-bottom">
-          <span class="platform">Android · .apk</span>
-          <a class="button" id="direct-download" aria-disabled="true" tabindex="-1">
-            <span class="button-label">Checking...</span>
+        <div class="actions">
+          <a class="primary-button" id="direct-download" aria-disabled="true" tabindex="-1">
+            <span class="button-label">Checking latest APK...</span>
             <span class="material-symbols-outlined" aria-hidden="true">download</span>
           </a>
+
+          <a class="secondary-link" href="https://github.com/Sendiko-Software-Studio/floodi-android/releases/"
+            target="_blank" rel="noopener noreferrer">
+            <span>Browse all releases on GitHub</span>
+            <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+          </a>
         </div>
-        <p class="download-status" id="download-status" role="status" aria-live="polite">Checking GitHub for the latest APK...</p>
-      </article>
-    </section>
 
-    <aside class="release-note">
-      <span class="material-symbols-outlined" aria-hidden="true">info</span>
-      <span>Android APKs are available when attached to a published GitHub release. If no APK is published yet, check back later or browse the release page.</span>
-    </aside>
+        <p class="download-status" id="download-status" role="status" aria-live="polite">
+          Checking GitHub for the latest Android package...
+        </p>
 
-    <footer>
-      <span>Floodi · Water monitoring by SAS Innovation</span>
-      <a href="index.html#contact">Contact SAS Innovation</a>
-    </footer>
+        <div class="details-grid">
+          <article class="detail-card">
+            <div class="detail-label">01 · What you receive</div>
+            <h2>Live sensor alerts</h2>
+            <p>
+              View current surface depth from installed village nodes and get notified as soon as levels cross 80 cm
+              or 180 cm.
+            </p>
+          </article>
+
+          <article class="detail-card">
+            <div class="detail-label">02 · Installation</div>
+            <h2>Sideload the signed APK</h2>
+            <p>
+              Open the downloaded .apk file on Android and allow installs from your browser when prompted. Older builds
+              and release notes stay archived on GitHub.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Right column: Visual focal point — live release manifest & app reading preview -->
+      <aside class="release-panel" aria-label="Latest Android release details">
+        <div class="panel-head">
+          <div class="app-identity">
+            <div class="app-mark"><img src="floodi_logo.png" alt="" /></div>
+            <div>
+              <div class="panel-title">Floodi Android</div>
+              <div class="panel-sub">floodi-android · .apk</div>
+            </div>
+          </div>
+          <span class="version-tag" id="release-version">Loading</span>
+        </div>
+
+        <ul class="meta-list">
+          <li class="meta-row">
+            <span class="meta-key">Package file</span>
+            <span class="meta-val" id="release-file">Checking...</span>
+          </li>
+          <li class="meta-row">
+            <span class="meta-key">Download size</span>
+            <span class="meta-val" id="release-size">—</span>
+          </li>
+          <li class="meta-row">
+            <span class="meta-key">Published</span>
+            <span class="meta-val" id="release-date">—</span>
+          </li>
+        </ul>
+
+        <div class="app-preview" aria-label="Example station readout in the Floodi app">
+          <div class="preview-head">
+            <span>RT 03 RW 10 · Bojongsoang</span>
+            <span class="preview-status">Aman</span>
+          </div>
+          <div class="preview-reading">
+            <span class="preview-number">40</span>
+            <span class="preview-unit">cm · pump standby</span>
+          </div>
+          <div class="threshold-bar" aria-hidden="true">
+            <div class="threshold-seg seg-safe"></div>
+            <div class="threshold-seg seg-caution"></div>
+            <div class="threshold-seg seg-danger"></div>
+          </div>
+          <div class="threshold-legend">
+            <span>0–79 cm Safe</span>
+            <span>80–180 cm Caution</span>
+            <span>&gt;180 cm Danger</span>
+          </div>
+        </div>
+
+        <div class="install-note">
+          Android APKs appear here automatically whenever a release with an attached <code>.apk</code> asset is
+          published to <code>Sendiko-Software-Studio/floodi-android</code>.
+        </div>
+      </aside>
+    </div>
   </main>
 
+  <footer>
+    <div class="footer-inner">
+      <span>Floodi · Water monitoring by SAS Innovation</span>
+      <a href="index.html#contact">Contact SAS Innovation</a>
+    </div>
+  </footer>
+
   <script>
-    const releasesApi = "https://api.github.com/repos/Sendiko/floodi-compro/releases?per_page=20";
+    const releasesApi = "https://api.github.com/repos/Sendiko-Software-Studio/floodi-android/releases?per_page=20";
     const downloadLink = document.querySelector("#direct-download");
     const downloadLabel = document.querySelector(".button-label");
     const downloadStatus = document.querySelector("#download-status");
+    const releaseVersion = document.querySelector("#release-version");
+    const releaseFile = document.querySelector("#release-file");
+    const releaseSize = document.querySelector("#release-size");
+    const releaseDate = document.querySelector("#release-date");
 
     function formatFileSize(bytes) {
       if (!bytes) return "APK";
       const megabytes = bytes / (1024 * 1024);
       return `${megabytes.toFixed(1)} MB`;
+    }
+
+    function formatDate(isoString) {
+      if (!isoString) return "—";
+      const date = new Date(isoString);
+      if (Number.isNaN(date.getTime())) return "—";
+      return date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
     }
 
     async function showLatestApk() {
@@ -339,15 +645,17 @@
         if (!response.ok) throw new Error("GitHub releases could not be loaded");
 
         const releases = await response.json();
-        const releaseWithApk = releases.find((release) =>
-          !release.draft && release.assets?.some((asset) => /\.apk$/i.test(asset.name))
+        const releaseWithApk = releases.find(
+          (release) => !release.draft && release.assets?.some((asset) => /\.apk$/i.test(asset.name))
         );
 
         if (!releaseWithApk) {
-          downloadLabel.textContent = "Not available yet";
+          downloadLabel.textContent = "APK not published yet";
           downloadStatus.textContent = releases.length
             ? "No APK is attached to a published release yet."
             : "No releases have been published yet.";
+          releaseVersion.textContent = "Pending";
+          releaseFile.textContent = "None attached";
           return;
         }
 
@@ -355,11 +663,18 @@
         downloadLink.href = apk.browser_download_url;
         downloadLink.removeAttribute("aria-disabled");
         downloadLink.removeAttribute("tabindex");
-        downloadLabel.textContent = "Download APK";
+        downloadLabel.textContent = `Download APK (${releaseWithApk.tag_name})`;
         downloadStatus.textContent = `${apk.name} · ${formatFileSize(apk.size)} · ${releaseWithApk.tag_name}`;
+
+        releaseVersion.textContent = releaseWithApk.tag_name;
+        releaseFile.textContent = apk.name;
+        releaseSize.textContent = formatFileSize(apk.size);
+        releaseDate.textContent = formatDate(releaseWithApk.published_at);
       } catch {
-        downloadLabel.textContent = "Unavailable";
-        downloadStatus.textContent = "Couldn’t check for an APK. Browse GitHub releases to see available builds.";
+        downloadLabel.textContent = "Download unavailable";
+        downloadStatus.textContent = "Could not reach GitHub API. Use the GitHub releases link to view builds.";
+        releaseVersion.textContent = "Offline";
+        releaseFile.textContent = "Check GitHub";
       }
     }
 
