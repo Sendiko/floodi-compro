@@ -3,276 +3,189 @@
 
 <head>
   <meta charset="utf-8" />
-  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <meta name="theme-color" content="#f3f8f8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06142e" />
   <meta name="description"
-    content="Floodi monitors water levels in centimeters, sounds on-site buzzers, sends Android alerts, and activates drainage pumps automatically." />
-  <title>Floodi — Water-Level Monitoring &amp; Automatic Pump Control</title>
+    content="Floodi monitors river and drainage depth in centimeters, triggers roadside buzzers and Android alerts, and starts drainage pumps automatically." />
+  <title>Floodi | Water-Level Monitoring and Automatic Pump Control</title>
   <link rel="icon" type="image/png" href="favicon.png" />
-  <link href="https://fonts.googleapis.com" rel="preconnect" />
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0"
-    rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script id="tailwind-config">
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            paper: "#f3f8f8",
-            surface: "#ffffff",
-            "surface-muted": "#e9f1f1",
-            ink: "#14323c",
-            muted: "#4f666b",
-            line: "#d2dfe0",
-            teal: "#087b72",
-            "teal-dark": "#065c55",
-            safe: "#0e8345",
-            caution: "#c2570a",
-            danger: "#c62834"
-          },
-          fontFamily: {
-            display: ["Space Grotesk", "sans-serif"],
-            sans: ["Plus Jakarta Sans", "sans-serif"],
-            mono: ["JetBrains Mono", "monospace"]
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: #f3f8f8;
-      color: #14323c;
-      font-family: "Plus Jakarta Sans", sans-serif;
-      overscroll-behavior: none;
-    }
-
-    .material-symbols-outlined {
-      font-size: 20px;
-      line-height: 1;
-      vertical-align: middle;
-    }
-
-    /* Custom range slider for the water-level gauge */
-    input[type="range"].level-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 8px;
-      border-radius: 4px;
-      background: #d2dfe0;
-      outline: none;
-    }
-
-    input[type="range"].level-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 20px;
-      height: 20px;
-      border-radius: 4px;
-      background: #087b72;
-      border: 2px solid #ffffff;
-      box-shadow: 0 1px 4px rgba(20, 50, 60, 0.25);
-      cursor: pointer;
-    }
-
-    input[type="range"].level-slider::-moz-range-thumb {
-      width: 20px;
-      height: 20px;
-      border-radius: 4px;
-      background: #087b72;
-      border: 2px solid #ffffff;
-      box-shadow: 0 1px 4px rgba(20, 50, 60, 0.25);
-      cursor: pointer;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 
-<body class="antialiased">
-  <header class="sticky top-0 z-50 bg-paper/95 border-b border-line backdrop-blur-sm">
-    <div class="max-w-6xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between gap-6">
-      <a class="inline-flex items-center gap-3" href="#top" aria-label="Floodi home">
-        <img alt="Floodi logo" class="h-8 w-8 object-contain" src="floodi_logo.png" />
-        <span class="flex flex-col">
-          <span class="font-display font-bold text-lg text-ink leading-tight">Floodi</span>
-          <span class="text-xs text-muted leading-tight">by SAS Innovation</span>
-        </span>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top" aria-label="Floodi home">
+        <img class="brand-logo" src="floodi_logo.png" alt="Floodi emblem" width="34" height="34" />
+        <span class="brand-wordmark">Floodi</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted" aria-label="Primary">
-        <a class="hover:text-ink transition-colors" href="#how-it-works">How it works</a>
-        <a class="hover:text-ink transition-colors" href="#field-deployment">Field site</a>
-        <a class="hover:text-ink transition-colors" href="#contact">Contact</a>
-        <a class="text-teal font-semibold hover:text-teal-dark transition-colors" href="download.html">Android app</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#simulator">Station simulator</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#field-deployment">Field site</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-highlight" href="download.html">Android app</a>
       </nav>
 
-      <a class="md:hidden text-sm font-semibold text-teal hover:text-teal-dark transition-colors" href="download.html">
-        Android app
-      </a>
+      <a class="nav-mobile-link" href="download.html">Android app</a>
     </div>
   </header>
 
   <main id="top">
-    <!-- HERO + SINGLE INTERACTIVE CENTERPIECE -->
-    <section class="max-w-6xl mx-auto px-6 lg:px-12 py-12 lg:py-20">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <!-- Left column: Plain explanation + single primary CTA -->
-        <div class="lg:col-span-6 space-y-6">
-          <p class="font-mono text-xs text-teal font-medium">
-            Desa Bojongsoang · Citarum basin monitoring
-          </p>
-          <h1 class="font-display font-bold text-4xl lg:text-5xl text-ink leading-tight tracking-tight">
-            Water-level sensors and automatic pump alerts for flood-prone areas.
-          </h1>
-          <p class="text-base text-muted leading-relaxed max-w-xl">
-            Floodi reads river and drainage depth in centimeters, triggers an on-site warning buzzer and Android
-            notifications when water rises, and turns on drainage pumps automatically so streets clear faster.
+    <!-- FULL-BLEED LIVING HYDROLOGICAL CANVAS HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <canvas class="hero-canvas" id="hero-hydro-canvas"></canvas>
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <h1 class="hero-title" id="hero-title">
+          Early flood warning and automatic drainage.
+        </h1>
+
+        <div class="hero-lead-row">
+          <p class="hero-subcopy">
+            Floodi measures river depth in centimeters, alerts Android phones and roadside buzzers, and activates
+            drainage pumps before streets flood.
           </p>
 
-          <div class="pt-2 flex flex-wrap items-center gap-6">
-            <a class="inline-flex items-center gap-2 h-12 px-6 rounded bg-teal text-white font-semibold text-sm hover:bg-teal-dark transition-colors"
-              href="download.html">
-              <span>Download Android App</span>
-              <span class="material-symbols-outlined" aria-hidden="true">download</span>
-            </a>
-            <a class="inline-flex items-center gap-1 text-sm font-semibold text-ink hover:text-teal transition-colors"
-              href="#contact">
-              <span>Request a field installation</span>
-              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
-            </a>
-          </div>
+          <a class="btn-primary" href="download.html">
+            <span>Download Android app</span>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 3v10" />
+              <path d="M6 9l4 4 4-4" />
+              <path d="M4 16h12" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
 
-          <div class="pt-6 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-muted">
-            <div>
-              <div class="font-semibold text-ink">Thresholds</div>
-              <div>Safe &lt; 80 cm · Caution 80–180 cm · Danger &gt; 180 cm</div>
-            </div>
-            <div>
-              <div class="font-semibold text-ink">Outputs</div>
-              <div>On-site buzzer, Android push alerts, pump relay</div>
-            </div>
-          </div>
+    <!-- INTERACTIVE HYDROLOGICAL STATION SIMULATOR -->
+    <section class="section-band simulator-band" id="simulator" aria-labelledby="sim-heading">
+      <div class="container">
+        <div class="sim-header">
+          <h2 class="section-heading" id="sim-heading">
+            Test how a station responds to rising water
+          </h2>
+          <p class="section-intro">
+            Move the depth control to see how the RT 03 RW 10 Bojongsoang drainage node coordinates warnings and pump
+            output as floodwater climbs.
+          </p>
         </div>
 
-        <!-- Right column: The one thing worth looking at — interactive water-level & pump station -->
-        <div class="lg:col-span-6" id="simulator">
-          <div class="bg-surface border border-line rounded-lg p-6 lg:p-8 space-y-6">
-            <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-line">
+        <div class="sim-stage">
+          <!-- Calibrated Water Column (0 to 250 cm) -->
+          <div class="gauge-column" role="img"
+            aria-label="Calibrated water depth gauge from 0 to 250 centimeters with Caution at 80 cm and Danger at 180 cm">
+            <div class="gauge-grid-lines" aria-hidden="true"></div>
+
+            <div class="gauge-mark gauge-mark-top">
+              <span>250 cm</span>
+              <span>Gauge ceiling</span>
+            </div>
+
+            <div class="gauge-mark gauge-mark-danger">
+              <span>180 cm</span>
+              <span>Danger threshold</span>
+            </div>
+
+            <div class="gauge-mark gauge-mark-caution">
+              <span>80 cm</span>
+              <span>Caution threshold</span>
+            </div>
+
+            <div class="gauge-mark gauge-mark-bottom">
+              <span>0 cm</span>
+              <span>Channel bed</span>
+            </div>
+
+            <div class="gauge-water" id="sim-water-bar" data-state="safe" style="height: 16%;">
+              <svg class="gauge-wave" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true">
+                <path
+                  d="M0,14 C150,28 300,0 450,14 C600,28 750,0 900,14 C1050,28 1125,7 1200,14 L1200,28 L0,28 Z" />
+              </svg>
+            </div>
+
+            <div class="gauge-pump-flow" id="sim-pump-flow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10h14" />
+                <path d="M12 5l5 5-5 5" />
+              </svg>
+              <span>Outflow active</span>
+            </div>
+          </div>
+
+          <!-- Telemetry Readout & Interactive Controls -->
+          <div class="sim-panel">
+            <div>
+              <div class="sim-readout-block">
+                <div>
+                  <div class="meta-label">Surface water depth</div>
+                  <div class="sim-depth-value">
+                    <span id="sim-level-text">40</span>
+                    <span class="sim-depth-unit">cm</span>
+                  </div>
+                </div>
+                <div class="sim-state-text" id="sim-state-text" data-state="safe">Normal / Aman</div>
+              </div>
+
+              <ul class="telemetry-list" aria-live="polite">
+                <li class="telemetry-row">
+                  <span class="telemetry-key">On-site roadside buzzer</span>
+                  <span class="telemetry-val" id="sim-buzzer-text">Standby</span>
+                </li>
+                <li class="telemetry-row">
+                  <span class="telemetry-key">Automatic drainage pump</span>
+                  <span class="telemetry-val" id="sim-pump-text">Off</span>
+                </li>
+                <li class="telemetry-row">
+                  <span class="telemetry-key">Android push notification</span>
+                  <span class="telemetry-val" id="sim-alert-text">None</span>
+                </li>
+                <li class="telemetry-row">
+                  <span class="telemetry-key">Monitoring node</span>
+                  <span class="telemetry-val">RT 03 RW 10, Bojongsoang</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="sim-controls">
               <div>
-                <div class="font-display font-semibold text-lg text-ink">Interactive station simulator</div>
-                <div class="text-xs text-muted mt-1">RT 03 RW 10 · Bojongsoang drainage node</div>
-              </div>
-              <span id="sim-badge"
-                class="inline-flex items-center gap-2 px-3 py-1 rounded text-xs font-mono font-semibold bg-safe/10 text-safe border border-safe/20">
-                <span id="sim-dot" class="w-2 h-2 rounded-full bg-safe"></span>
-                <span id="sim-badge-text">Normal / Aman</span>
-              </span>
-            </div>
-
-            <!-- Readout + Calibrated Tank -->
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-stretch">
-              <div class="sm:col-span-7 flex flex-col justify-between gap-4">
-                <div class="p-4 rounded bg-paper border border-line">
-                  <div class="text-xs text-muted">Surface water depth</div>
-                  <div class="mt-2 flex items-baseline gap-2">
-                    <span id="sim-level-text" class="font-mono font-semibold text-5xl text-ink tracking-tight">40</span>
-                    <span class="font-mono text-base text-muted">cm</span>
-                  </div>
+                <div class="slider-header">
+                  <label for="level-slider">Water depth</label>
+                  <span>0 to 250 cm</span>
                 </div>
-
-                <div class="p-4 rounded bg-paper border border-line space-y-3 text-sm">
-                  <div class="flex items-center justify-between gap-4">
-                    <span class="text-muted">On-site buzzer</span>
-                    <span id="sim-buzzer-text" class="font-mono font-medium text-ink">Standby</span>
-                  </div>
-                  <div class="flex items-center justify-between gap-4">
-                    <span class="text-muted">Drainage pump</span>
-                    <span id="sim-pump-text" class="font-mono font-medium text-ink">Off</span>
-                  </div>
-                  <div class="flex items-center justify-between gap-4">
-                    <span class="text-muted">Android alert</span>
-                    <span id="sim-alert-text" class="font-mono font-medium text-ink">None</span>
-                  </div>
-                </div>
+                <input class="hydro-slider" id="level-slider" type="range" min="0" max="250" step="5" value="40" />
               </div>
 
-              <!-- Vertical Calibrated Water Column (0 - 250 cm) -->
-              <div class="sm:col-span-5 min-h-[224px] rounded bg-paper border border-line relative overflow-hidden p-4 flex flex-col justify-between">
-                <!-- Threshold markers positioned at 180/250 (72% from bottom => 28% from top) and 80/250 (32% from bottom => 68% from top) -->
-                <div class="relative z-10 flex items-center justify-between text-xs font-mono text-muted">
-                  <span>250 cm</span>
-                  <span>Max</span>
-                </div>
-
-                <div class="absolute inset-x-0 border-t border-dashed border-danger/60 z-10 px-3 pt-1 flex justify-between text-xs font-mono text-danger"
-                  style="bottom: 72%;">
-                  <span>180 cm</span>
-                  <span>Danger</span>
-                </div>
-
-                <div class="absolute inset-x-0 border-t border-dashed border-caution/60 z-10 px-3 pt-1 flex justify-between text-xs font-mono text-caution"
-                  style="bottom: 32%;">
-                  <span>80 cm</span>
-                  <span>Caution</span>
-                </div>
-
-                <div class="relative z-10 flex items-center justify-between text-xs font-mono text-muted">
-                  <span>0 cm</span>
-                  <span>Dry</span>
-                </div>
-
-                <!-- Dynamic Water Fill -->
-                <div id="sim-water-bar"
-                  class="absolute inset-x-0 bottom-0 bg-teal/25 border-t-2 border-teal transition-all duration-300"
-                  style="height: 16%;"></div>
-              </div>
-            </div>
-
-            <!-- Interactive Slider + Presets -->
-            <div class="space-y-4 pt-2">
-              <div class="space-y-2">
-                <div class="flex items-center justify-between text-xs text-muted">
-                  <label class="font-medium text-ink" for="level-slider">Drag to test water depth</label>
-                  <span class="font-mono">0 – 250 cm</span>
-                </div>
-                <input class="level-slider" id="level-slider" type="range" min="0" max="250" step="5" value="40" />
+              <div class="segmented-control" role="radiogroup" aria-label="Water level presets">
+                <label class="segmented-option">
+                  <input type="radio" name="sim-preset" value="40" checked />
+                  <span>Normal (40 cm)</span>
+                </label>
+                <label class="segmented-option">
+                  <input type="radio" name="sim-preset" value="120" />
+                  <span>Caution (120 cm)</span>
+                </label>
+                <label class="segmented-option">
+                  <input type="radio" name="sim-preset" value="210" />
+                  <span>Danger (210 cm)</span>
+                </label>
               </div>
 
-              <div class="grid grid-cols-3 gap-2" role="group" aria-label="Preset water levels">
-                <button type="button" id="btn-normal" onclick="setSimLevel(40)"
-                  class="sim-preset h-10 px-3 rounded border border-teal bg-teal/10 text-ink font-medium text-xs transition-colors">
-                  Normal (40 cm)
-                </button>
-                <button type="button" id="btn-caution" onclick="setSimLevel(120)"
-                  class="sim-preset h-10 px-3 rounded border border-line bg-surface text-muted font-medium text-xs hover:text-ink transition-colors">
-                  Caution (120 cm)
-                </button>
-                <button type="button" id="btn-danger" onclick="setSimLevel(210)"
-                  class="sim-preset h-10 px-3 rounded border border-line bg-surface text-muted font-medium text-xs hover:text-ink transition-colors">
-                  Danger (210 cm)
-                </button>
-              </div>
-
-              <p id="sim-status-note" class="text-sm text-muted leading-relaxed">
-                Water depth is below 80 cm. Sensor continues reporting to the server; buzzer and drainage pump remain off.
+              <p class="sim-note" id="sim-status-note">
+                Water depth stays below 80 cm. The sensor keeps reporting to the central server while the buzzer and
+                drainage pump remain off.
               </p>
             </div>
           </div>
@@ -280,187 +193,421 @@
       </div>
     </section>
 
-    <!-- HOW IT WORKS (CONCRETE, NON-DUPLICATED CARDS WITHOUT ICON BOXES) -->
-    <section class="max-w-6xl mx-auto px-6 lg:px-12 py-16 border-t border-line" id="how-it-works">
-      <div class="max-w-2xl mb-12 space-y-3">
-        <h2 class="font-display font-bold text-3xl text-ink leading-tight">
-          How Floodi handles rising water
-        </h2>
-        <p class="text-base text-muted leading-relaxed">
-          Each installation pairs a roadside water-level sensor with a local buzzer, an automatic drainage pump, and
-          the Android monitoring app.
-        </p>
-      </div>
+    <!-- HOW IT WORKS — ASYMMETRIC ARCHITECTURAL CROSS-SECTION + HAIRLINE STAGES -->
+    <section class="section-band band-light" id="how-it-works" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="process-grid">
+          <div class="process-media-col">
+            <figure class="editorial-figure">
+              <div class="visual-plate">
+                <svg viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg" role="img"
+                  aria-label="Cross-section diagram of a Floodi drainage station showing the roadside sensor mast, warning buzzer, Android signal link, water depth markers, and automatic drainage pump">
+                  <defs>
+                    <linearGradient id="skyBg" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#07193a" />
+                      <stop offset="100%" stop-color="#0d2959" />
+                    </linearGradient>
+                    <linearGradient id="waterFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#0a5ce6" stop-opacity="0.78" />
+                      <stop offset="100%" stop-color="#06142e" stop-opacity="0.95" />
+                    </linearGradient>
+                    <pattern id="draftGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+                      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(214,230,250,0.06)" stroke-width="1" />
+                    </pattern>
+                  </defs>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <article class="bg-surface border border-line rounded-lg p-6 space-y-3">
-          <div class="font-mono text-xs text-teal font-semibold">01 · Water-level sensor</div>
-          <h3 class="font-display font-semibold text-xl text-ink">Continuous depth readings in centimeters</h3>
-          <p class="text-sm text-muted leading-relaxed">
-            A fixed sensor mounted along the drainage channel measures surface height and sends readings to the central
-            server so village officials do not have to check flood markers manually during heavy rain.
-          </p>
-        </article>
+                  <!-- Background & subtle engineering grid -->
+                  <rect width="640" height="480" fill="url(#skyBg)" />
+                  <rect width="640" height="480" fill="url(#draftGrid)" />
 
-        <article class="bg-surface border border-line rounded-lg p-6 space-y-3">
-          <div class="font-mono text-xs text-teal font-semibold">02 · Local buzzer &amp; Android alerts</div>
-          <h3 class="font-display font-semibold text-xl text-ink">Two-stage warning at 80 cm and 180 cm</h3>
-          <p class="text-sm text-muted leading-relaxed">
-            Crossing the Caution threshold sends notifications to residents using the Floodi Android app. Reaching the
-            Danger threshold sounds the on-site buzzer so nearby households are warned even without phone signal.
-          </p>
-        </article>
+                  <!-- Left concrete street embankment -->
+                  <path d="M 0 180 L 185 180 L 210 410 L 0 410 Z" fill="#162d52" stroke="rgba(214,230,250,0.22)"
+                    stroke-width="1.5" />
+                  <!-- Right outflow bank -->
+                  <path d="M 455 210 L 640 210 L 640 410 L 430 410 Z" fill="#162d52" stroke="rgba(214,230,250,0.22)"
+                    stroke-width="1.5" />
+                  <!-- Channel concrete bed -->
+                  <rect x="0" y="410" width="640" height="70" fill="#0c1c38" />
+                  <line x1="0" y1="410" x2="640" y2="410" stroke="rgba(214,230,250,0.25)" stroke-width="1.5" />
 
-        <article class="bg-surface border border-line rounded-lg p-6 space-y-3">
-          <div class="font-mono text-xs text-teal font-semibold">03 · Automatic drainage pump</div>
-          <h3 class="font-display font-semibold text-xl text-ink">Pump starts when water hits the trigger mark</h3>
-          <p class="text-sm text-muted leading-relaxed">
-            Instead of only reporting floods after they happen, the server triggers a connected water pump to move
-            standing water into the outflow channel and reduce how long roads stay submerged.
-          </p>
-        </article>
+                  <!-- Standing water in channel -->
+                  <path d="M 197 294 Q 255 286 315 294 T 443 294 L 430 410 L 210 410 Z" fill="url(#waterFill)" />
+                  <path d="M 197 294 Q 255 286 315 294 T 443 294" fill="none" stroke="#4da3ff" stroke-width="2.5" />
 
-        <article class="bg-surface border border-line rounded-lg p-6 space-y-3">
-          <div class="font-mono text-xs text-teal font-semibold">04 · Operator handover</div>
-          <h3 class="font-display font-semibold text-xl text-ink">Built for local village maintenance</h3>
-          <p class="text-sm text-muted leading-relaxed">
-            Hardware is installed with local power access and documented with a maintenance guide and hands-on training
-            so RT/RW operators can inspect sensors and pumps themselves.
-          </p>
-        </article>
+                  <!-- Elevation datum lines inside channel -->
+                  <line x1="192" y1="228" x2="452" y2="228" stroke="#f87171" stroke-width="1.25"
+                    stroke-dasharray="5 5" />
+                  <text x="322" y="220" text-anchor="middle" fill="#f87171" font-family="Plus Jakarta Sans, sans-serif"
+                    font-size="14" font-weight="600">180 cm Danger</text>
+
+                  <line x1="199" y1="316" x2="442" y2="316" stroke="#fbbf24" stroke-width="1.25"
+                    stroke-dasharray="5 5" />
+                  <text x="322" y="336" text-anchor="middle" fill="#fbbf24" font-family="Plus Jakarta Sans, sans-serif"
+                    font-size="14" font-weight="600">80 cm Caution</text>
+
+                  <!-- Sensor mast & cantilever arm -->
+                  <rect x="132" y="72" width="12" height="108" rx="2" fill="#d7e4f5" />
+                  <rect x="144" y="102" width="126" height="8" rx="2" fill="#d7e4f5" />
+                  <!-- Sensor head -->
+                  <rect x="256" y="106" width="24" height="22" rx="4" fill="#0a5ce6" stroke="#f5f8fc"
+                    stroke-width="1.5" />
+                  <!-- Ultrasonic measurement cone -->
+                  <path d="M 268 128 L 246 286 M 268 128 L 290 286" stroke="#4da3ff" stroke-width="1.2"
+                    stroke-dasharray="4 4" opacity="0.7" />
+                  <circle cx="268" cy="292" r="5" fill="#4da3ff" />
+
+                  <!-- Roadside warning buzzer mounted on mast -->
+                  <path d="M 122 82 L 100 72 L 100 102 L 122 92 Z" fill="#fbbf24" />
+                  <path d="M 88 76 Q 78 87 88 98" fill="none" stroke="#fbbf24" stroke-width="2"
+                    stroke-linecap="round" />
+                  <path d="M 76 68 Q 62 87 76 106" fill="none" stroke="#fbbf24" stroke-width="1.75"
+                    stroke-linecap="round" opacity="0.65" />
+
+                  <!-- Telemetry arcs to cloud & Android -->
+                  <path d="M 152 62 Q 176 42 200 62" fill="none" stroke="#4da3ff" stroke-width="2"
+                    stroke-linecap="round" />
+                  <path d="M 142 50 Q 176 24 210 50" fill="none" stroke="#4da3ff" stroke-width="1.75"
+                    stroke-linecap="round" opacity="0.65" />
+
+                  <!-- Automatic pump unit + outflow culvert -->
+                  <rect x="378" y="366" width="44" height="44" rx="5" fill="#0a5ce6" stroke="#f5f8fc"
+                    stroke-width="1.5" />
+                  <circle cx="400" cy="388" r="10" fill="none" stroke="#f5f8fc" stroke-width="2" />
+                  <path d="M 422 382 L 502 382 L 502 254 L 598 254" fill="none" stroke="#4da3ff" stroke-width="12"
+                    stroke-linecap="round" stroke-linejoin="round" opacity="0.32" />
+                  <path d="M 422 382 L 502 382 L 502 254 L 592 254" fill="none" stroke="#4da3ff" stroke-width="2.5"
+                    stroke-dasharray="8 6" stroke-linecap="round" stroke-linejoin="round" />
+                  <!-- Outflow directional arrowhead -->
+                  <path d="M 584 245 L 598 254 L 584 263" fill="none" stroke="#4da3ff" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round" />
+
+                  <!-- Clean architectural callouts -->
+                  <text x="268" y="88" text-anchor="middle" fill="#f5f8fc" font-family="Plus Jakarta Sans, sans-serif"
+                    font-size="14" font-weight="600">Water-level sensor</text>
+                  <text x="58" y="128" text-anchor="start" fill="#f5f8fc" font-family="Plus Jakarta Sans, sans-serif"
+                    font-size="14" font-weight="600">Buzzer</text>
+                  <text x="536" y="236" text-anchor="middle" fill="#f5f8fc" font-family="Plus Jakarta Sans, sans-serif"
+                    font-size="14" font-weight="600">Pump outflow</text>
+                  <text x="100" y="212" text-anchor="middle" fill="#a8bcd6" font-family="Plus Jakarta Sans, sans-serif"
+                    font-size="14" font-weight="500">Roadside bank</text>
+                </svg>
+              </div>
+              <figcaption>
+                Roadside sensor mast, warning buzzer, and automated drainage pump integrated on one channel node.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div>
+            <h2 class="section-heading" id="how-heading">
+              From rising runoff to active pumping
+            </h2>
+            <p class="section-intro">
+              Each Floodi station pairs a fixed depth sensor with local audio alerts, Android notifications, and an
+              automated drainage pump so response begins before roads go underwater.
+            </p>
+
+            <ol class="process-list">
+              <li class="process-item">
+                <h3 class="sub-heading">Continuous depth readings in centimeters</h3>
+                <p class="body-copy">
+                  A fixed sensor mounted above the drainage channel tracks water height continuously and sends live
+                  readings to the central server, removing manual flood-marker checks during heavy rain.
+                </p>
+              </li>
+
+              <li class="process-item">
+                <h3 class="sub-heading">Phone notifications and roadside sirens</h3>
+                <p class="body-copy">
+                  Crossing the Caution level sends push notifications to residents on the Floodi Android app. Reaching
+                  the Danger mark sounds the on-site buzzer so nearby households hear alerts even without mobile signal.
+                </p>
+              </li>
+
+              <li class="process-item">
+                <h3 class="sub-heading">Automatic pump activation during storms</h3>
+                <p class="body-copy">
+                  Rather than stopping at passive warnings, the server switches on a connected drainage pump to move
+                  standing water into the outflow channel and cut how long streets stay submerged.
+                </p>
+              </li>
+
+              <li class="process-item">
+                <h3 class="sub-heading">Handover and upkeep by village operators</h3>
+                <p class="body-copy">
+                  Hardware runs on local village power and ships with plain maintenance guides and hands-on training so
+                  RT and RW operators can inspect sensors and pumps independently.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Clean 3-stage threshold summary -->
+        <div class="threshold-matrix" aria-label="Floodi alert thresholds">
+          <div class="threshold-band">
+            <div class="threshold-rule is-safe" aria-hidden="true"></div>
+            <div class="threshold-range is-safe">Below 80 cm · Normal / Aman</div>
+            <p class="body-copy">
+              Routine centimeter logging to the central server while buzzer and drainage pump stay on standby.
+            </p>
+          </div>
+
+          <div class="threshold-band">
+            <div class="threshold-rule is-caution" aria-hidden="true"></div>
+            <div class="threshold-range is-caution">80 to 180 cm · Caution / Waspada</div>
+            <p class="body-copy">
+              Android users receive Caution notifications and the drainage pump begins lowering standing water.
+            </p>
+          </div>
+
+          <div class="threshold-band">
+            <div class="threshold-rule is-danger" aria-hidden="true"></div>
+            <div class="threshold-range is-danger">Above 180 cm · Danger / Bahaya</div>
+            <p class="body-copy">
+              Roadside buzzer sounds immediately, high-priority Android alerts go out, and the pump runs at full output.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- FIELD DEPLOYMENT CONTEXT -->
-    <section class="max-w-6xl mx-auto px-6 lg:px-12 py-16 border-t border-line" id="field-deployment">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <div class="lg:col-span-5 space-y-4">
-          <h2 class="font-display font-bold text-3xl text-ink leading-tight">
-            Built with Desa Bojongsoang, Kabupaten Bandung
+    <!-- FIELD DEPLOYMENT STORY — DESA BOJONGSOANG, KABUPATEN BANDUNG -->
+    <section class="section-band band-light field-band" id="field-deployment" aria-labelledby="field-heading">
+      <div class="container">
+        <div class="field-header">
+          <h2 class="section-heading" id="field-heading">
+            Built with Desa Bojongsoang along the Citarum basin
           </h2>
-          <p class="text-base text-muted leading-relaxed">
-            Desa Bojongsoang sits in the Bandung Basin next to the Citarum River. During heavy rain, runoff backs up
-            into residential streets — in September 2024, water reached 30 to 100 cm and affected 696 households along
-            Jalan Raya Cijagra.
+          <p class="body-copy">
+            Desa Bojongsoang sits on low ground inside the Bandung Basin beside the Citarum River. When heavy rain backs
+            up local drainage, water floods residential streets quickly. On September 11, 2024, standing water reached 30
+            to 100 cm and affected 696 households along Jalan Raya Cijagra.
           </p>
         </div>
 
-        <div class="lg:col-span-7 bg-surface border border-line rounded-lg p-6 lg:p-8 space-y-6">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div class="space-y-1">
-              <div class="text-xs font-mono text-muted">Primary pilot site</div>
-              <div class="font-display font-semibold text-lg text-ink">RT 03 RW 10, Desa Bojongsoang</div>
-              <p class="text-sm text-muted">Low-lying residential block beside the Citarum catchment.</p>
-            </div>
-            <div class="space-y-1">
-              <div class="text-xs font-mono text-muted">Project partners</div>
-              <div class="font-display font-semibold text-lg text-ink">SAS Innovation &amp; Telkom University</div>
-              <p class="text-sm text-muted">Developed through the community service program with village officials.</p>
-            </div>
+        <figure class="field-photo">
+          <div class="basin-map-plate">
+            <svg viewBox="0 0 1120 560" xmlns="http://www.w3.org/2000/svg" role="img"
+              aria-label="Topographic hydrological map of Desa Bojongsoang in the Bandung Basin showing the Citarum River, Jalan Raya Cijagra, and the RT 03 RW 10 Floodi pilot station">
+              <defs>
+                <radialGradient id="basinGlow" cx="56%" cy="54%" r="48%">
+                  <stop offset="0%" stop-color="#103678" stop-opacity="0.7" />
+                  <stop offset="100%" stop-color="#06142e" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="riverStroke" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2c82ff" />
+                  <stop offset="55%" stop-color="#0a5ce6" />
+                  <stop offset="100%" stop-color="#4da3ff" />
+                </linearGradient>
+              </defs>
+
+              <rect width="1120" height="560" fill="#06142e" />
+              <rect width="1120" height="560" fill="url(#basinGlow)" />
+
+              <!-- Coordinate graticule -->
+              <g stroke="rgba(214,230,250,0.07)" stroke-width="1">
+                <line x1="160" y1="0" x2="160" y2="560" />
+                <line x1="360" y1="0" x2="360" y2="560" />
+                <line x1="560" y1="0" x2="560" y2="560" />
+                <line x1="760" y1="0" x2="760" y2="560" />
+                <line x1="960" y1="0" x2="960" y2="560" />
+                <line x1="0" y1="140" x2="1120" y2="140" />
+                <line x1="0" y1="280" x2="1120" y2="280" />
+                <line x1="0" y1="420" x2="1120" y2="420" />
+              </g>
+
+              <!-- Topographic elevation contours of the Bandung Basin (~700 m) -->
+              <g fill="none" stroke="rgba(168,188,214,0.16)" stroke-width="1.2">
+                <path d="M -40 130 C 180 95, 340 185, 580 150 C 810 118, 960 175, 1160 110" />
+                <path d="M -40 215 C 210 175, 370 250, 610 212 C 830 176, 985 235, 1160 190" />
+                <path d="M -40 330 C 175 300, 390 385, 620 342 C 820 304, 975 375, 1160 330" />
+                <path d="M -40 455 C 205 420, 410 495, 650 458 C 855 424, 985 480, 1160 440" />
+              </g>
+
+              <!-- Catchment flood zone highlight around RT 03 RW 10 -->
+              <ellipse cx="628" cy="298" rx="168" ry="86" fill="rgba(10,92,230,0.16)"
+                stroke="rgba(77,163,255,0.34)" stroke-width="1.2" stroke-dasharray="6 6" />
+
+              <!-- Citarum River main channel -->
+              <path d="M -30 375 C 120 350, 235 415, 375 360 C 510 308, 600 265, 745 292 C 890 318, 995 245, 1150 268"
+                fill="none" stroke="rgba(77,163,255,0.2)" stroke-width="34" stroke-linecap="round" />
+              <path d="M -30 375 C 120 350, 235 415, 375 360 C 510 308, 600 265, 745 292 C 890 318, 995 245, 1150 268"
+                fill="none" stroke="url(#riverStroke)" stroke-width="10" stroke-linecap="round" />
+
+              <!-- Jalan Raya Cijagra corridor -->
+              <path d="M 380 40 C 445 145, 515 215, 565 290 C 618 370, 645 455, 690 540" fill="none"
+                stroke="rgba(245,248,252,0.36)" stroke-width="2.5" stroke-dasharray="9 6" />
+
+              <!-- Pilot site marker: RT 03 RW 10 -->
+              <circle cx="628" cy="288" r="24" fill="rgba(77,163,255,0.18)" stroke="#4da3ff" stroke-width="1.5" />
+              <circle cx="628" cy="288" r="8" fill="#ffffff" stroke="#0a5ce6" stroke-width="3.5" />
+
+              <!-- Callout leader line -->
+              <polyline points="644,274 686,232 880,232" fill="none" stroke="#f5f8fc" stroke-width="1.5" />
+              <text x="692" y="218" fill="#f5f8fc" font-family="Bricolage Grotesque, sans-serif" font-size="17"
+                font-weight="700">RT 03 RW 10 Pilot Node</text>
+              <text x="692" y="252" fill="#a8bcd6" font-family="Plus Jakarta Sans, sans-serif" font-size="14"
+                font-weight="500">Sensor, buzzer, and automated pump</text>
+
+              <!-- Geographic context labels -->
+              <text x="560" y="52" text-anchor="middle" fill="#a8bcd6" font-family="Plus Jakarta Sans, sans-serif"
+                font-size="14" font-weight="600">Citeureup (North)</text>
+              <text x="86" y="274" text-anchor="start" fill="#a8bcd6" font-family="Plus Jakarta Sans, sans-serif"
+                font-size="14" font-weight="600">Dayeuhkolot (West)</text>
+              <text x="1036" y="214" text-anchor="end" fill="#a8bcd6" font-family="Plus Jakarta Sans, sans-serif"
+                font-size="14" font-weight="600">Lengkong (East)</text>
+              <text x="560" y="528" text-anchor="middle" fill="#a8bcd6" font-family="Plus Jakarta Sans, sans-serif"
+                font-size="14" font-weight="600">Cikarees (South)</text>
+
+              <text x="170" y="346" fill="#7cc0ff" font-family="Plus Jakarta Sans, sans-serif" font-size="14"
+                font-weight="700">Citarum River</text>
+              <text x="415" y="142" fill="#f5f8fc" font-family="Plus Jakarta Sans, sans-serif" font-size="14"
+                font-weight="500">Jalan Raya Cijagra</text>
+
+              <!-- Coordinates footer -->
+              <text x="36" y="526" fill="#a8bcd6" font-family="Plus Jakarta Sans, sans-serif" font-size="14"
+                font-weight="500">6.9890° S, 107.6310° E · Elevation 700 m</text>
+            </svg>
           </div>
-          <div class="pt-4 border-t border-line text-sm text-muted leading-relaxed">
-            Phase 1 installed the water-level sensor and warning buzzer. Phase 2 connects the automated water pump to
-            actively lower standing floodwater during peak rain events.
+          <figcaption>
+            Desa Bojongsoang covers 395.5 hectares across 17 RW and 106 RT at 700 meters elevation in the Bandung Basin.
+          </figcaption>
+        </figure>
+
+        <div class="field-facts">
+          <div class="fact-block">
+            <h3 class="sub-heading">Primary pilot site</h3>
+            <p class="body-copy">
+              RT 03 RW 10, Desa Bojongsoang, a low-lying residential block beside the Citarum catchment that takes the
+              heaviest seasonal runoff.
+            </p>
+          </div>
+
+          <div class="fact-block">
+            <h3 class="sub-heading">Community partners</h3>
+            <p class="body-copy">
+              Developed by SAS Innovation with Telkom University through the community service program alongside village
+              officials and RT/RW operators.
+            </p>
+          </div>
+
+          <div class="fact-block">
+            <h3 class="sub-heading">Two-phase rollout</h3>
+            <p class="body-copy">
+              Phase 1 installed the water-level sensor and warning buzzer. Phase 2 connects the automated drainage pump
+              to clear standing floodwater faster during peak rain.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- CONTACT & DEPLOYMENT INQUIRY -->
-    <section class="max-w-6xl mx-auto px-6 lg:px-12 py-16 border-t border-line" id="contact">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <div class="lg:col-span-5 space-y-6">
-          <div class="space-y-3">
-            <h2 class="font-display font-bold text-3xl text-ink leading-tight">
-              Talk to SAS Innovation
+    <section class="section-band band-tint" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <h2 class="section-heading" id="contact-heading">
+              Plan a station with SAS Innovation
             </h2>
-            <p class="text-base text-muted leading-relaxed">
-              Ask about sensor specifications, village pilot installations, or Android app access.
-            </p>
-          </div>
-
-          <div class="space-y-3">
-            <a class="flex items-center justify-between p-4 rounded-lg bg-surface border border-line hover:border-teal transition-colors"
-              href="https://wa.me/6281358008183" rel="noopener noreferrer" target="_blank">
-              <div>
-                <div class="text-xs text-muted">WhatsApp</div>
-                <div class="font-mono font-semibold text-sm text-ink mt-1">+62 813 5800 8183</div>
-              </div>
-              <span class="material-symbols-outlined text-teal" aria-hidden="true">arrow_outward</span>
-            </a>
-
-            <a class="flex items-center justify-between p-4 rounded-lg bg-surface border border-line hover:border-teal transition-colors"
-              href="https://instagram.com/floodi_id" rel="noopener noreferrer" target="_blank">
-              <div>
-                <div class="text-xs text-muted">Instagram</div>
-                <div class="font-mono font-semibold text-sm text-ink mt-1">@floodi_id</div>
-              </div>
-              <span class="material-symbols-outlined text-teal" aria-hidden="true">arrow_outward</span>
-            </a>
-
-            <a class="flex items-center justify-between p-4 rounded-lg bg-surface border border-line hover:border-teal transition-colors"
-              href="https://github.com/Sendiko-Software-Studio/floodi-android/releases/" rel="noopener noreferrer"
-              target="_blank">
-              <div>
-                <div class="text-xs text-muted">Android releases</div>
-                <div class="font-mono font-semibold text-sm text-ink mt-1">GitHub · floodi-android</div>
-              </div>
-              <span class="material-symbols-outlined text-teal" aria-hidden="true">arrow_outward</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7">
-          <div class="bg-surface border border-line rounded-lg p-6 lg:p-8">
-            <h3 class="font-display font-semibold text-xl text-ink">Deployment inquiry</h3>
-            <p class="text-sm text-muted mt-1 mb-6">
-              Share your location and drainage setup. We respond Monday to Friday, 08:00–18:00 WIB.
+            <p class="section-intro">
+              Reach out for sensor specifications, village pilot installations, or Android app deployment support.
             </p>
 
-            <form class="space-y-4" onsubmit="handleInquirySubmit(event)">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="space-y-2">
-                  <label class="block text-sm font-medium text-ink" for="field-name">Full name</label>
-                  <input id="field-name"
-                    class="w-full h-12 px-4 rounded bg-paper border border-line text-sm text-ink focus:outline-none focus:border-teal"
-                    placeholder="Budi Santoso" required type="text" />
+            <div class="contact-channels">
+              <a class="channel-row" href="https://wa.me/6281358008183" target="_blank" rel="noopener noreferrer">
+                <span>
+                  <span class="meta-label">WhatsApp</span>
+                  <span class="channel-value">+62 813 5800 8183</span>
+                </span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 14L14 6" />
+                  <path d="M7 6h7v7" />
+                </svg>
+              </a>
+
+              <a class="channel-row" href="https://instagram.com/floodi_id" target="_blank" rel="noopener noreferrer">
+                <span>
+                  <span class="meta-label">Instagram</span>
+                  <span class="channel-value">@floodi_id</span>
+                </span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 14L14 6" />
+                  <path d="M7 6h7v7" />
+                </svg>
+              </a>
+
+              <a class="channel-row" href="https://github.com/Sendiko-Software-Studio/floodi-android/releases/"
+                target="_blank" rel="noopener noreferrer">
+                <span>
+                  <span class="meta-label">Android releases</span>
+                  <span class="channel-value">GitHub: floodi-android</span>
+                </span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 14L14 6" />
+                  <path d="M7 6h7v7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="inquiry-surface">
+            <h3 class="sub-heading">Deployment inquiry</h3>
+            <p class="body-copy" style="margin-top: 0.5rem;">
+              Share your location and drainage setup. Our team responds Monday to Friday, 08:00 to 18:00 WIB.
+            </p>
+
+            <form class="inquiry-form" id="inquiry-form">
+              <div class="form-row-two">
+                <div class="field-group">
+                  <label for="field-name">Full name</label>
+                  <input class="field-input" id="field-name" name="name" type="text" placeholder="Budi Santoso"
+                    required />
                 </div>
-                <div class="space-y-2">
-                  <label class="block text-sm font-medium text-ink" for="field-email">Email</label>
-                  <input id="field-email"
-                    class="w-full h-12 px-4 rounded bg-paper border border-line text-sm text-ink focus:outline-none focus:border-teal"
-                    placeholder="budi@desa.go.id" required type="email" />
+
+                <div class="field-group">
+                  <label for="field-email">Email</label>
+                  <input class="field-input" id="field-email" name="email" type="email" placeholder="budi@desa.go.id"
+                    required />
                 </div>
               </div>
 
-              <div class="space-y-2">
-                <label class="block text-sm font-medium text-ink" for="field-org">Village, agency, or organization</label>
-                <input id="field-org"
-                  class="w-full h-12 px-4 rounded bg-paper border border-line text-sm text-ink focus:outline-none focus:border-teal"
-                  placeholder="Desa Bojongsoang / BPBD / Housing estate" required type="text" />
+              <div class="field-group">
+                <label for="field-org">Village, agency, or organization</label>
+                <input class="field-input" id="field-org" name="organization" type="text"
+                  placeholder="Desa Bojongsoang, BPBD, or housing estate" required />
               </div>
 
-              <div class="space-y-2">
-                <label class="block text-sm font-medium text-ink" for="field-details">Location &amp; flooding details</label>
-                <textarea id="field-details"
-                  class="w-full p-4 rounded bg-paper border border-line text-sm text-ink focus:outline-none focus:border-teal"
-                  placeholder="Typical flood depth, nearby river or drainage channel, and whether a pump is already installed..."
-                  required rows="4"></textarea>
+              <div class="field-group">
+                <label for="field-details">Location and flooding details</label>
+                <textarea class="field-input" id="field-details" name="details" rows="4"
+                  placeholder="Typical flood depth, nearby river or drainage channel, and whether a pump is already installed."
+                  required></textarea>
               </div>
 
-              <div id="form-success"
-                class="hidden p-4 rounded bg-safe/10 border border-safe/20 text-safe text-sm items-center gap-2"
-                role="status" aria-live="polite">
-                <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+              <div class="form-confirmation" id="form-success" role="status" aria-live="polite">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="10" cy="10" r="8" />
+                  <path d="M6.5 10.5l2.5 2.5 4.5-5" />
+                </svg>
                 <span>Inquiry recorded. Our team will follow up via email.</span>
               </div>
 
-              <button
-                class="inline-flex items-center justify-center gap-2 h-12 px-6 rounded bg-teal text-white font-semibold text-sm hover:bg-teal-dark transition-colors"
-                type="submit">
-                <span>Send inquiry</span>
-                <span class="material-symbols-outlined" aria-hidden="true">send</span>
-              </button>
+              <div>
+                <button class="btn-primary" type="submit">
+                  <span>Send inquiry</span>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 10h13" />
+                    <path d="M11 5l5 5-5 5" />
+                  </svg>
+                </button>
+              </div>
             </form>
           </div>
         </div>
@@ -468,109 +615,260 @@
     </section>
   </main>
 
-  <footer class="border-t border-line bg-surface">
-    <div class="max-w-6xl mx-auto px-6 lg:px-12 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-muted">
-      <div>Floodi · Built by SAS Innovation</div>
-      <div class="flex flex-wrap items-center gap-6">
-        <a class="hover:text-ink transition-colors" href="download.html">Download Android App</a>
-        <a class="hover:text-ink transition-colors" href="https://wa.me/6281358008183" rel="noopener noreferrer" target="_blank">WhatsApp</a>
-        <a class="hover:text-ink transition-colors" href="https://instagram.com/floodi_id" rel="noopener noreferrer" target="_blank">Instagram</a>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="floodi_logo.png" alt="" width="24" height="24" />
+        <span>Floodi by SAS Innovation</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="download.html">Download Android app</a>
+        <a href="https://wa.me/6281358008183" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://instagram.com/floodi_id" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://github.com/Sendiko-Software-Studio/floodi-android/releases/" target="_blank"
+          rel="noopener noreferrer">GitHub releases</a>
       </div>
     </div>
   </footer>
 
   <script>
-    const slider = document.getElementById("level-slider");
-    const badge = document.getElementById("sim-badge");
-    const badgeDot = document.getElementById("sim-dot");
-    const badgeText = document.getElementById("sim-badge-text");
-    const levelText = document.getElementById("sim-level-text");
-    const statusNote = document.getElementById("sim-status-note");
-    const waterBar = document.getElementById("sim-water-bar");
-    const buzzerText = document.getElementById("sim-buzzer-text");
-    const pumpText = document.getElementById("sim-pump-text");
-    const alertText = document.getElementById("sim-alert-text");
+    (function () {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const presetButtons = {
-      normal: document.getElementById("btn-normal"),
-      caution: document.getElementById("btn-caution"),
-      danger: document.getElementById("btn-danger")
-    };
+      /* 1. Sticky header surface separation on scroll */
+      const header = document.getElementById("site-header");
+      function syncHeaderState() {
+        if (!header) return;
+        header.classList.toggle("is-scrolled", window.scrollY > 24);
+      }
+      syncHeaderState();
+      window.addEventListener("scroll", syncHeaderState, { passive: true });
 
-    function updateSimulator(cm) {
-      const clamped = Math.max(0, Math.min(250, Number(cm)));
-      const percent = Math.round((clamped / 250) * 100);
+      /* 2. Living Hydrological Contour Canvas in Hero */
+      const canvas = document.getElementById("hero-hydro-canvas");
+      if (canvas) {
+        const ctx = canvas.getContext("2d");
+        let width = 0;
+        let height = 0;
+        let pointerX = 0.65;
+        let pointerY = 0.4;
+        let targetX = 0.65;
+        let targetY = 0.4;
+        let rafId = null;
 
-      slider.value = clamped;
-      levelText.textContent = clamped;
-      waterBar.style.height = `${percent}%`;
+        function resizeCanvas() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = canvas.clientWidth;
+          height = canvas.clientHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
 
-      Object.values(presetButtons).forEach((btn) => {
-        btn.className =
-          "sim-preset h-10 px-3 rounded border border-line bg-surface text-muted font-medium text-xs hover:text-ink transition-colors";
+        function drawFrame(timeMs) {
+          const t = timeMs * 0.00045;
+          pointerX += (targetX - pointerX) * 0.04;
+          pointerY += (targetY - pointerY) * 0.04;
+
+          ctx.clearRect(0, 0, width, height);
+
+          /* Atmospheric marine gradient base */
+          const bg = ctx.createLinearGradient(0, 0, 0, height);
+          bg.addColorStop(0, "#071a3e");
+          bg.addColorStop(0.45, "#0a2a66");
+          bg.addColorStop(0.75, "#071c44");
+          bg.addColorStop(1, "#06142e");
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, width, height);
+
+          /* Subtle cobalt luminescence in upper-right watershed sky */
+          const glow = ctx.createRadialGradient(
+            width * (0.68 + (pointerX - 0.5) * 0.08),
+            height * (0.22 + (pointerY - 0.5) * 0.06),
+            20,
+            width * 0.68,
+            height * 0.22,
+            Math.max(width, height) * 0.65
+          );
+          glow.addColorStop(0, "rgba(38, 132, 255, 0.34)");
+          glow.addColorStop(0.5, "rgba(10, 92, 230, 0.12)");
+          glow.addColorStop(1, "rgba(6, 20, 46, 0)");
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, width, height);
+
+          /* Layered hydrological contour waves */
+          const waveCount = 13;
+          for (let i = 0; i < waveCount; i++) {
+            const ratio = i / (waveCount - 1);
+            const baseY = height * (0.18 + ratio * 0.72);
+            const amp = 14 + ratio * 24;
+            const freq = 0.0022 + ratio * 0.0014;
+            const phase = t * (0.9 + ratio * 0.55) + i * 0.62;
+
+            ctx.beginPath();
+            for (let x = 0; x <= width + 24; x += 24) {
+              const distNorm = Math.abs(x / Math.max(width, 1) - pointerX);
+              const swell = Math.max(0, 1 - distNorm * 2.2) * 14 * (0.5 - pointerY);
+              const y =
+                baseY +
+                Math.sin(x * freq + phase) * amp +
+                Math.cos(x * freq * 0.55 - phase * 0.7) * (amp * 0.45) +
+                swell;
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+
+            /* Soft translucent water fill on deep planes */
+            if (i % 3 === 0) {
+              ctx.lineTo(width, height);
+              ctx.lineTo(0, height);
+              ctx.closePath();
+              ctx.fillStyle = `rgba(10, 92, 230, ${(0.055 + ratio * 0.045).toFixed(3)})`;
+              ctx.fill();
+            }
+
+            ctx.strokeStyle =
+              i % 4 === 0
+                ? `rgba(124, 192, 255, ${(0.18 + (1 - ratio) * 0.22).toFixed(3)})`
+                : `rgba(77, 163, 255, ${(0.08 + (1 - ratio) * 0.12).toFixed(3)})`;
+            ctx.lineWidth = i % 4 === 0 ? 1.4 : 1;
+            ctx.stroke();
+          }
+
+          /* Crisp vertical depth datum ruler subtle accents on far right */
+          const ruleX = width - Math.max(28, width * 0.045);
+          ctx.strokeStyle = "rgba(214, 230, 250, 0.12)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(ruleX, height * 0.16);
+          ctx.lineTo(ruleX, height * 0.84);
+          ctx.stroke();
+
+          for (let tick = 0; tick <= 12; tick++) {
+            const ty = height * (0.16 + (tick / 12) * 0.68);
+            const len = tick % 4 === 0 ? 14 : 6;
+            ctx.beginPath();
+            ctx.moveTo(ruleX - len, ty);
+            ctx.lineTo(ruleX, ty);
+            ctx.stroke();
+          }
+
+          if (!reducedMotion) {
+            rafId = requestAnimationFrame(drawFrame);
+          }
+        }
+
+        resizeCanvas();
+        drawFrame(2400);
+
+        window.addEventListener("resize", () => {
+          resizeCanvas();
+          if (reducedMotion) drawFrame(2400);
+        });
+
+        window.addEventListener(
+          "pointermove",
+          (e) => {
+            targetX = e.clientX / Math.max(window.innerWidth, 1);
+            targetY = e.clientY / Math.max(window.innerHeight, 1);
+          },
+          { passive: true }
+        );
+
+        document.addEventListener("visibilitychange", () => {
+          if (reducedMotion) return;
+          if (document.hidden && rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          } else if (!document.hidden && !rafId) {
+            rafId = requestAnimationFrame(drawFrame);
+          }
+        });
+      }
+
+      /* 3. Interactive Hydrological Station Simulator */
+      const slider = document.getElementById("level-slider");
+      const levelText = document.getElementById("sim-level-text");
+      const stateText = document.getElementById("sim-state-text");
+      const waterBar = document.getElementById("sim-water-bar");
+      const pumpFlow = document.getElementById("sim-pump-flow");
+      const buzzerText = document.getElementById("sim-buzzer-text");
+      const pumpText = document.getElementById("sim-pump-text");
+      const alertText = document.getElementById("sim-alert-text");
+      const statusNote = document.getElementById("sim-status-note");
+      const presetInputs = Array.from(document.querySelectorAll('input[name="sim-preset"]'));
+
+      function updateSimulator(rawCm) {
+        const cm = Math.max(0, Math.min(250, Number(rawCm)));
+        const percent = Math.round((cm / 250) * 100);
+
+        slider.value = cm;
+        levelText.textContent = cm;
+        waterBar.style.height = `${percent}%`;
+
+        let state = "safe";
+        if (cm < 80) {
+          state = "safe";
+          stateText.textContent = "Normal / Aman";
+          buzzerText.textContent = "Standby";
+          pumpText.textContent = "Off";
+          alertText.textContent = "None";
+          pumpFlow.classList.remove("is-active");
+          statusNote.textContent =
+            "Water depth stays below 80 cm. The sensor keeps reporting to the central server while the buzzer and drainage pump remain off.";
+        } else if (cm <= 180) {
+          state = "caution";
+          stateText.textContent = "Caution / Waspada";
+          buzzerText.textContent = "Armed";
+          pumpText.textContent = "Running (drainage)";
+          alertText.textContent = "Caution push sent";
+          pumpFlow.classList.add("is-active");
+          statusNote.textContent =
+            "Water reached 80 to 180 cm. Android users receive a Caution notification and the drainage pump starts moving water to the outflow channel.";
+        } else {
+          state = "danger";
+          stateText.textContent = "Danger / Bahaya";
+          buzzerText.textContent = "Active alarm";
+          pumpText.textContent = "Full output";
+          alertText.textContent = "High-priority alert";
+          pumpFlow.classList.add("is-active");
+          statusNote.textContent =
+            "Water exceeded 180 cm. The on-site buzzer sounds, high-priority Android alerts go out, and the drainage pump runs at full capacity.";
+        }
+
+        waterBar.dataset.state = state;
+        stateText.dataset.state = state;
+
+        const targetRadioValue = state === "safe" ? "40" : state === "caution" ? "120" : "210";
+        presetInputs.forEach((input) => {
+          input.checked = input.value === targetRadioValue;
+        });
+      }
+
+      slider.addEventListener("input", (event) => {
+        updateSimulator(event.target.value);
       });
 
-      if (clamped < 80) {
-        presetButtons.normal.className =
-          "sim-preset h-10 px-3 rounded border border-safe bg-safe/10 text-ink font-medium text-xs transition-colors";
-        badge.className =
-          "inline-flex items-center gap-2 px-3 py-1 rounded text-xs font-mono font-semibold bg-safe/10 text-safe border border-safe/20";
-        badgeDot.className = "w-2 h-2 rounded-full bg-safe";
-        badgeText.textContent = "Normal / Aman";
-        waterBar.className = "absolute inset-x-0 bottom-0 bg-teal/25 border-t-2 border-teal transition-all duration-300";
-        buzzerText.textContent = "Standby";
-        pumpText.textContent = "Off";
-        alertText.textContent = "None";
-        statusNote.textContent =
-          "Water depth is below 80 cm. Sensor continues reporting to the server; buzzer and drainage pump remain off.";
-      } else if (clamped <= 180) {
-        presetButtons.caution.className =
-          "sim-preset h-10 px-3 rounded border border-caution bg-caution/10 text-ink font-medium text-xs transition-colors";
-        badge.className =
-          "inline-flex items-center gap-2 px-3 py-1 rounded text-xs font-mono font-semibold bg-caution/10 text-caution border border-caution/20";
-        badgeDot.className = "w-2 h-2 rounded-full bg-caution";
-        badgeText.textContent = "Caution / Waspada";
-        waterBar.className = "absolute inset-x-0 bottom-0 bg-caution/25 border-t-2 border-caution transition-all duration-300";
-        buzzerText.textContent = "Armed";
-        pumpText.textContent = "Running (drainage)";
-        alertText.textContent = "Caution push sent";
-        statusNote.textContent =
-          "Water reached 80–180 cm. Android users receive a Caution notification and the drainage pump starts moving water to the outflow channel.";
-      } else {
-        presetButtons.danger.className =
-          "sim-preset h-10 px-3 rounded border border-danger bg-danger/10 text-ink font-medium text-xs transition-colors";
-        badge.className =
-          "inline-flex items-center gap-2 px-3 py-1 rounded text-xs font-mono font-semibold bg-danger/10 text-danger border border-danger/20";
-        badgeDot.className = "w-2 h-2 rounded-full bg-danger";
-        badgeText.textContent = "Danger / Bahaya";
-        waterBar.className = "absolute inset-x-0 bottom-0 bg-danger/25 border-t-2 border-danger transition-all duration-300";
-        buzzerText.textContent = "Active alarm";
-        pumpText.textContent = "Full output";
-        alertText.textContent = "High-priority alert";
-        statusNote.textContent =
-          "Water exceeded 180 cm. On-site buzzer is sounding, high-priority Android alerts are dispatched, and the drainage pump runs at full capacity.";
+      presetInputs.forEach((input) => {
+        input.addEventListener("change", () => {
+          if (input.checked) updateSimulator(input.value);
+        });
+      });
+
+      updateSimulator(40);
+
+      /* 4. Deployment Inquiry Form Handler */
+      const inquiryForm = document.getElementById("inquiry-form");
+      const formSuccess = document.getElementById("form-success");
+      if (inquiryForm && formSuccess) {
+        inquiryForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+          formSuccess.classList.add("is-visible");
+          inquiryForm.reset();
+        });
       }
-    }
-
-    function setSimLevel(cm) {
-      updateSimulator(cm);
-    }
-
-    slider.addEventListener("input", (event) => {
-      updateSimulator(event.target.value);
-    });
-
-    function handleInquirySubmit(event) {
-      event.preventDefault();
-      const banner = document.getElementById("form-success");
-      if (banner) {
-        banner.classList.remove("hidden");
-        banner.classList.add("flex");
-      }
-      event.target.reset();
-    }
-
-    updateSimulator(40);
+    })();
   </script>
 </body>
 
